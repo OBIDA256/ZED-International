@@ -62,7 +62,7 @@ def pw_ok(p,encoded):
     except Exception:return False
 def tokhash(t):return hashlib.sha256(t.encode()).hexdigest()
 def audit(u,action,kind,eid="",details=None):
-    sql("INSERT INTO audit_logs(actor_id,action,entity_type,entity_id,details) VALUES(%s,%s,%s,%s,%s)",(u["id"] if u else None,action,kind,str(eid),json.dumps(details or {})))
+    sql("INSERT INTO audit_logs(actor_id,action,entity_type,entity_id,details) VALUES(%s,%s,%s,%s,%s::jsonb)",(u["id"] if u else None,action,kind,str(eid),json.dumps(details or {})))
 def notify(uid,title,body=""):sql("INSERT INTO notifications(user_id,title,body) VALUES(%s,%s,%s)",(uid,title,body))
 def current(req:Request):
     t=req.cookies.get("zed_session")
