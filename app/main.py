@@ -153,7 +153,7 @@ def dashboard(u=Depends(current)):
 def services(u=Depends(current)):return {"items":sql("SELECT * FROM services WHERE active=TRUE ORDER BY category,name_en",all=True)}
 @app.post("/api/services")
 def add_service(d:dict,u=Depends(require("management"))):
-    row=sql("INSERT INTO services(name_ar,name_en,category,country,description_ar,description_en,currency,price,requirements) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id",(d["name_ar"],d["name_en"],d.get("category","visa"),d.get("country",""),d.get("description_ar",""),d.get("description_en",""),d.get("currency","EGP"),d.get("price"),json.dumps(d.get("requirements",[]))),one=True)
+    row=sql("INSERT INTO services(name_ar,name_en,category,country,description_ar,description_en,currency,price,requirements) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s::jsonb) RETURNING id",(d["name_ar"],d["name_en"],d.get("category","visa"),d.get("country",""),d.get("description_ar",""),d.get("description_en",""),d.get("currency","EGP"),d.get("price"),json.dumps(d.get("requirements",[]))),one=True)
     audit(u,"service_created","service",row["id"]);return {"id":row["id"]}
 @app.get("/api/customers")
 def customers(u=Depends(require("team","management"))):
